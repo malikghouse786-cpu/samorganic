@@ -1,0 +1,895 @@
+# Let's generate a comprehensive, ultra-professional, wide e-commerce landing page HTML
+# with rich sliders, multiple product sections, testimonials, deep dive sections, and order form in English.
+# The layout will be 100% full-width (wide) and deeply structured with multiple product cards, sliders, and stunning visuals.
+
+html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sam Organic - Premium Natural Hair Care & Beauty</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0b1315;
+            color: #f0f4f5;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        /* Top Announcement Bar */
+        .announcement-bar {
+            background: linear-gradient(135deg, #1e4620, #2e7d32);
+            color: #fff;
+            text-align: center;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Navbar Header */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 19, 21, 0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #4caf50;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #4caf50;
+        }
+
+        /* Hero Slider Section */
+        .hero-slider-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            background: #000;
+        }
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(11,19,21,0.9));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero-content h1 span {
+            color: #4caf50;
+        }
+        .hero-content p {
+            font-size: 20px;
+            color: #e2e8f0;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        .btn-main {
+            background: #4caf50;
+            color: #fff;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+        }
+        .btn-main:hover {
+            background: #388e3c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.6);
+        }
+
+        /* Container for Wide Layout */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 50px;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .feature-card h3 {
+            font-size: 22px;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Product Showcase Grids (Massive Catalog simulating deep scrolling) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 70px;
+        }
+        .product-card {
+            background: #132226;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(76, 175, 80, 0.4);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .product-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .product-desc {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        .product-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4caf50;
+        }
+        .old-price {
+            font-size: 15px;
+            color: #64748b;
+            text-decoration: line-through;
+        }
+        .btn-buy {
+            width: 100%;
+            background: #2e7d32;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+        .btn-buy:hover {
+            background: #388e3c;
+        }
+
+        /* Deep Dive Sections / Banner Showcase */
+        .deep-dive-banner {
+            background: linear-gradient(rgba(11,19,21,0.85), rgba(11,19,21,0.85)), url('https://images.unsplash.com/photo-1608248597359-f5799a744265?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 80px 50px;
+            margin: 80px 0;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            text-align: center;
+        }
+        .deep-dive-banner h2 {
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+        .deep-dive-banner p {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        .testimonial-card {
+            background: #132226;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+        }
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .client-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #4caf50;
+        }
+        .client-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .client-role {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+        .testimonial-text {
+            color: #cbd5e1;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        .stars {
+            color: #f59e0b;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* Order Form Section */
+        .order-section {
+            background: linear-gradient(135deg, #132226, #0b1315);
+            border: 2px solid rgba(76, 175, 80, 0.4);
+            border-radius: 20px;
+            max-width: 850px;
+            margin: 80px auto;
+            padding: 60px 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .form-group select option {
+            background: #132226;
+            color: #fff;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: #fff;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.4);
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(76, 175, 80, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #070c0e;
+            color: #94a3b8;
+            padding: 50px 5% 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: left;
+        }
+        .footer-col h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-col ul li a:hover {
+            color: #4caf50;
+        }
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        ⚡ LIMITED TIME OFFER: FLAT 30% OFF ON ALL ORGANIC PRODUCTS + FREE NATIONWIDE DELIVERY! ⚡
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="logo">Sam Organic</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#features">Why Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#order">Order Now</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Slider Section -->
+    <div class="hero-slider-container" id="home">
+        <!-- Slide 1 -->
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1608248597359-f5799a744265?auto=format&fit=crop&w=1920&q=80');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Revolutionize Your Hair Care Routine with <span>Nature's Secrets</span></h1>
+                <p>Stop hair fall, repair damaged roots, and achieve naturally long, thick, and lustrous hair with 100% chemical-free herbal formulas.</p>
+                <a href="#order" class="btn-main">Shop The Collection</a>
+            </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=1920&q=80');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Royal Herbal Hair Oils for <span>Ultimate Strength</span></h1>
+                <p>Infused with pure cold-pressed argan, coconut, and ancient botanical extracts for deep nourishment and scalp rejuvenation.</p>
+                <a href="#order" class="btn-main">Explore Hair Oils</a>
+            </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1920&q=80');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Pure Organic Onion & Rosemary <span>Shampoos</span></h1>
+                <p>Eliminate dandruff, stimulate hair follicles, and promote rapid hair growth with dermatologically tested organic cleansers.</p>
+                <a href="#order" class="btn-main">Get Yours Today</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Why Choose Us -->
+        <section id="features">
+            <h2 class="section-title">Why Choose Sam Organic?</h2>
+            <p class="section-subtitle">Crafted with precision, backed by science, and inspired by pure nature.</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🌿 100% Pure & Organic</h3>
+                    <p>Sourced directly from organic farms with zero artificial additives, sulfates, or parabens.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🛡️ Zero Side Effects</h3>
+                    <p>Dermatologically tested and completely safe for all hair and skin types, for both men and women.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚚 Free Fast Delivery</h3>
+                    <p>Enjoy free cash-on-delivery shipping across the country right at your doorstep.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase Section 1: Hair Oils -->
+        <section id="products">
+            <h2 class="section-title">Exclusive Hair Care Collection</h2>
+            <p class="section-subtitle">Handcrafted premium oils and serums designed for ultimate hair transformation.</p>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80" alt="Royal Herbal Oil" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Royal Herbal Hair Oil (200ml)</h3>
+                            <p class="product-desc">Deep conditioning formula for extreme hair fall control and roots fortification.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,799</span>
+                                <span class="old-price">Rs. 2,500</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608248597359-f5799a744265?auto=format&fit=crop&w=600&q=80" alt="Argan Gold Serum" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Argan Gold Hair Serum (100ml)</h3>
+                            <p class="product-desc">Instant frizz control and radiant shine for silky smooth daily wear.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,499</span>
+                                <span class="old-price">Rs. 2,100</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?auto=format&fit=crop&w=600&q=80" alt="Rosemary Growth Oil" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Rosemary Hair Growth Oil (150ml)</h3>
+                            <p class="product-desc">Active botanical blend to wake up dormant follicles and accelerate growth.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,899</span>
+                                <span class="old-price">Rs. 2,600</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=600&q=80" alt="Amla & Bhringraj Oil" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Amla & Bhringraj Elixir (200ml)</h3>
+                            <p class="product-desc">Traditional Ayurvedic formulation to prevent premature graying and thinning.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,650</span>
+                                <span class="old-price">Rs. 2,300</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase Section 2: Shampoos & Cleansers -->
+        <section>
+            <h2 class="section-title">Organic Shampoos & Cleansers</h2>
+            <p class="section-subtitle">Gentle sulfate-free cleansing for a healthy, flake-free scalp.</p>
+
+            <div class="products-grid">
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80" alt="Onion Shampoo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Organic Onion Shampoo (250ml)</h3>
+                            <p class="product-desc">Packed with sulfur and antioxidants to stop breakage and promote regrowth.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,499</span>
+                                <span class="old-price">Rs. 2,200</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1585751119414-ef2636f9aede?auto=format&fit=crop&w=600&q=80" alt="Keratin Smooth Shampoo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Keratin Repair Shampoo (250ml)</h3>
+                            <p class="product-desc">Restores lost protein and repairs heat-damaged strands effortlessly.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,599</span>
+                                <span class="old-price">Rs. 2,300</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=600&q=80" alt="Anti Dandruff Shampoo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Tea Tree Anti-Dandruff Wash (250ml)</h3>
+                            <p class="product-desc">Soothes itchy scalp and eliminates 100% of dandruff flakes naturally.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,399</span>
+                                <span class="old-price">Rs. 1,999</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80" alt="Biotin Volume Shampoo" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Biotin Thickening Shampoo (250ml)</h3>
+                            <p class="product-desc">Adds massive body and thickness to fine, limp hair types.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 1,699</span>
+                                <span class="old-price">Rs. 2,400</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive Banner Section -->
+        <div class="deep-dive-banner">
+            <h2>The Secret to Flawless Hair & Skin</h2>
+            <p>Our formulas combine centuries-old botanical remedies with modern dermatological science. Experience visible results in just 3 weeks or your money back.</p>
+            <a href="#order" class="btn-main">Claim Special Combo Offer</a>
+        </div>
+
+        <!-- Product Showcase Section 3: Soaps & Skin Care -->
+        <section>
+            <h2 class="section-title">Natural Soaps & Skin Essentials</h2>
+            <p class="section-subtitle">Nourish your skin with hand-milled organic soaps infused with essential oils.</p>
+
+            <div class="products-grid">
+                <!-- Product 9 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?auto=format&fit=crop&w=600&q=80" alt="Coconut Almond Soap" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Coconut & Almond Bath Soap</h3>
+                            <p class="product-desc">Deeply moisturizing organic bar soap for velvety smooth skin.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 499</span>
+                                <span class="old-price">Rs. 800</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80" alt="Charcoal Detox Soap" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Activated Charcoal Detox Soap</h3>
+                            <p class="product-desc">Draws out impurities, excess oil, and toxins for clear acne-free skin.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 549</span>
+                                <span class="old-price">Rs. 850</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 11 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=600&q=80" alt="Lavender Calm Soap" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">French Lavender Relaxing Soap</h3>
+                            <p class="product-desc">Calming aromatherapy bar that relaxes senses and softens skin.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 599</span>
+                                <span class="old-price">Rs. 900</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 12 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=600&q=80" alt="Aloe Vera Hydrating Soap" class="product-img">
+                    <div class="product-info">
+                        <div>
+                            <h3 class="product-title">Pure Aloe Vera Hydrating Soap</h3>
+                            <p class="product-desc">Soothes sunburns, irritation, and restores natural skin moisture barrier.</p>
+                        </div>
+                        <div>
+                            <div class="product-price-row">
+                                <span class="current-price">Rs. 499</span>
+                                <span class="old-price">Rs. 750</span>
+                            </div>
+                            <a href="#order" class="btn-buy">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Testimonials -->
+        <section id="testimonials">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real results from thousands of satisfied buyers across the country.</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Ayesha Khan" class="client-avatar">
+                        <div>
+                            <div class="client-name">Ayesha Khan</div>
+                            <div class="client-role">Verified Buyer, Lahore</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"The Royal Herbal Hair Oil completely stopped my hair fall within 2 weeks of usage! My hair feels so thick and shiny now. Highly recommended!"</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="Bilal Ahmed" class="client-avatar">
+                        <div>
+                            <div class="client-name">Bilal Ahmed</div>
+                            <div class="client-role">Verified Buyer, Karachi</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"I was struggling with severe dandruff for years. The Tea Tree Shampoo cleared it up in just 3 washes. Amazing product quality!"</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80" alt="Fatima Noor" class="client-avatar">
+                        <div>
+                            <div class="client-name">Fatima Noor</div>
+                            <div class="client-role">Verified Buyer, Islamabad</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">"The family combo pack is an incredible value for money. The natural soap and onion shampoo are now staples in our household."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Form Section -->
+        <div class="order-section" id="order">
+            <h2 class="section-title" style="margin-bottom: 10px;">Secure Your Order Today</h2>
+            <p class="section-subtitle" style="margin-bottom: 30px;">Fill out the form below to claim your 30% discount with Free Cash on Delivery.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="e.g. Muhammad Ali" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number (Mobile)</label>
+                    <input type="tel" placeholder="e.g. 03001234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Complete Delivery Address</label>
+                    <textarea rows="3" placeholder="House # 123, Street # 4, City name" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Select Product / Package</label>
+                    <select>
+                        <option>Royal Herbal Hair Oil (Rs. 1,799)</option>
+                        <option>Argan Gold Hair Serum (Rs. 1,499)</option>
+                        <option>Rosemary Hair Growth Oil (Rs. 1,899)</option>
+                        <option>Organic Onion Shampoo (Rs. 1,499)</option>
+                        <option>Keratin Repair Shampoo (Rs. 1,599)</option>
+                        <option>Tea Tree Anti-Dandruff Wash (Rs. 1,399)</option>
+                        <option>Family Special Combo Pack - Oil + Shampoo + Soap (Rs. 2,999)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Confirm Order Now</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Sam Organic</h4>
+                <p style="color: #94a3b8; font-size: 14px; line-height: 1.5; max-width: 300px;">Your trusted partner for 100% natural, chemical-free herbal hair care and skin essentials.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#features">Why Us</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#order">Shipping & Delivery</a></li>
+                    <li><a href="#order">Return Policy</a></li>
+                    <li><a href="#order">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><a href="mailto:support@samorganic.com">support@samorganic.com</a></li>
+                    <li><a href="tel:+923001234567">+92 300 1234567</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Sam Organic. All rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Hero Slider Animation -->
+    <script>
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 4500); // Change slide every 4.5 seconds
+    </script>
+</body>
+</html>
+"""
+
+with open("sam_organic_landing.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Landing page code generated successfully.")
